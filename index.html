@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine</title>
+<meta name="description" content="Nine Men's Morris against the clock. An illegal move loses.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="rig">
+  <header class="plate">
+    <h1>NINE</h1>
+    <p id="status" role="status">SET THE CLOCK</p>
+    <div class="link"><i class="led" id="netled"></i><span id="nettext">ONE SCREEN</span></div>
+  </header>
+
+  <section id="setup" class="plate">
+    <div class="cols">
+      <div>
+        <h2>CLOCK</h2>
+        <div class="keys" id="presets">
+          <button data-t="81" data-g="0">81 + 0</button><button data-t="9" data-g="9">9 + 9</button><button data-t="27" data-g="9">27 + 9</button>
+        </div>
+        <div class="step"><span>SECONDS</span><button data-step="total" data-by="-9" aria-label="nine fewer seconds">&minus;9</button><output id="total">81</output><button data-step="total" data-by="9" aria-label="nine more seconds">+9</button></div>
+        <div class="step"><span>GAINED PER MOVE</span><button data-step="gain" data-by="-9" aria-label="gain nine less">&minus;9</button><output id="gain">0</output><button data-step="gain" data-by="9" aria-label="gain nine more">+9</button></div>
+        <button class="switch" id="fly" aria-pressed="true"><i class="led"></i><b></b><span>THREE PIECES MAY JUMP</span></button>
+      </div>
+      <div id="rules">
+        <h2>RULES</h2>
+        <ol>
+          <li>Take turns placing your nine pieces on the points.</li>
+          <li>Then slide one piece per turn to the next point along a line.</li>
+          <li>Three in a row on a line is a mill. Click an enemy piece to take it, but not one that is inside a mill, unless there are no others.</li>
+          <li id="flyrule">With three pieces left you may jump to any free point.</li>
+          <li>You win when they have two pieces left or cannot move.</li>
+        </ol>
+        <p class="warn">Nothing stops you making an illegal move. <b>It loses the game.</b> So does running out of time.</p>
+      </div>
+    </div>
+    <div class="big" id="startkeys">
+      <button id="local">PLAY ON ONE SCREEN</button><button id="host">PLAY ONLINE</button>
+    </div>
+    <div id="lobby" hidden>
+      <p id="lobbytext"></p>
+      <div class="copy" id="copyrow"><input id="url" readonly aria-label="link for the other player"><button id="copy">COPY LINK</button></div>
+      <div class="big"><button id="ready" disabled>READY</button></div>
+    </div>
+  </section>
+
+  <section id="table" hidden>
+    <div class="clocks">
+      <div class="clock" data-p="0"><i class="led"></i><span class="who"></span><output></output></div>
+      <div class="clock" data-p="1"><output></output><span class="who"></span><i class="led"></i></div>
+    </div>
+    <svg id="board" viewBox="-2.3 -0.75 10.6 7.5" role="application" aria-label="board"></svg>
+    <div id="verdict" class="plate" hidden><h2></h2><p></p><div class="big"><button id="again">AGAIN</button><button id="back">CHANGE CLOCK</button></div></div>
+    <footer><button id="resign">GIVE UP</button></footer>
+  </section>
+</main>
+<script src="mqtt.min.js"></script>
+<script src="engine.js"></script>
+<script src="net.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
